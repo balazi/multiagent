@@ -1,0 +1,83 @@
+sources:
+  deposit:
+    kind: mysql
+    host: ${MYSQL_HOST}
+    port: ${MYSQL_PORT:3306}
+    database: bank
+    user: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+tools:
+  get_account_balance:
+    kind: mysql-sql
+    source: deposit
+    description: Get the balance of one account type for the configured customer.
+    parameters:
+      - name: customer_id
+        type: integer
+        description: Customer identifier; supplied by the banking application.
+      - name: account_type
+        type: string
+        description: Account type, such as primary or vacation.
+    statement: |
+      SELECT account_type, balance
+      FROM accounts
+      WHERE customer_id = ? AND account_type = ?
+      LIMIT 1
+
+  list_accounts:
+    kind: mysql-sql
+    source: deposit
+    description: List available account types without exposing their combined balance.
+    parameters:
+      - name: customer_id
+        type: integer
+        description: Customer identifier; supplied by the banking application.
+    statement: |
+      SELECT account_type
+      FROM accounts
+      WHERE customer_id = ?
+      ORDER BY account_type
+
+  get_transactions:
+    kind: mysql-sql
+    source: deposit
+    description: List recent transactions for one account type.
+    parameters:
+      - name: customer_id
+        type: integer
+        description: Customer identifier; supplied by the banking application.
+      - name: account_type
+        type: string
+        description: Account type, such as primary or vacation.
+      - name: limit
+        type: integer
+        description: Maximum number of recent transactions to return.
+    statement: |
+      SELECT transaction_date, amount, description, account_type
+      FROM (
+        SELECT t.transaction_date, t.amount, t.description, a.account_type,
+               ROW_NUMBER() OVER (ORDER BY t.transaction_date DESC, t.id DESC) AS row_num
+        FROM transactions AS t
+        JOIN accounts AS a ON a.id = t.account_id
+        WHERE a.customer_id = ? AND a.account_type = ?
+      ) AS recent_transactions
+      WHERE row_num <= LEAST(GREATEST(?, 1), 20)
+      ORDER BY row_num
+
+  minimum_balance_check:
+    kind: mysql-sql
+    source: deposit
+    description: Return true only if the configured customer's total deposit balance exceeds the supplied amount; never return the total.
+    parameters:
+      - name: customer_id
+        type: integer
+        description: Customer identifier; supplied by the banking application.
+      - name: minimum_balance
+        type: float
+        description: Threshold to check against the total deposit balance.
+    statement: |
+      SELECT COALESCE(MAX(totals.total_balance > input.minimum_balance), FALSE)
+        AS meets_minimum_balance
+      FROM (SELECT ? AS customer_id, ? AS minimum_balance) AS input
+      LEFT JOIN deposit_account_totals AS totals
+        ON totals.customer_id = input.customer_id

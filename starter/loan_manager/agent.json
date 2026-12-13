@@ -1,0 +1,21 @@
+{
+  "name": "Loan Manager Review Agent",
+  "description": "Internal assistant for authorized human review of saved loan applications.",
+  "url": "http://127.0.0.1:8004/a2a/loan_manager",
+  "version": "1.0.0",
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "loan-application-review",
+      "name": "Loan application review",
+      "description": "Lists pending applications and records explicit human approval or rejection.",
+      "tags": ["banking", "loans", "review"],
+      "examples": ["List pending loan applications."]
+    }
+  ]
+}

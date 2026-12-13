@@ -1,0 +1,21 @@
+{
+  "name": "Deposit Account Agent",
+  "description": "Answers deposit-account balance and transaction questions; account changes are disabled.",
+  "url": "http://127.0.0.1:8001/a2a/deposit",
+  "version": "1.0.0",
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "deposit-account-support",
+      "name": "Deposit account support",
+      "description": "Look up account balances and transaction history without modifying accounts.",
+      "tags": ["banking", "deposits", "transactions"],
+      "examples": ["What is my vacation account balance?"]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "profile_id": "established-good-standing",
+    "customer_rating": "great",
+    "rating_evidence": "Multiple loans with only infrequent late payments."
+  },
+  {
+    "profile_id": "frequent-late-payments",
+    "customer_rating": "poor",
+    "rating_evidence": "Loans are frequently late."
+  },
+  {
+    "profile_id": "insufficient-history",
+    "customer_rating": null,
+    "rating_evidence": "The profile does not contain enough payment history."
+  }
+]

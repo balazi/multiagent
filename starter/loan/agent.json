@@ -1,0 +1,28 @@
+{
+  "name": "Loan Account Agent",
+  "description": "Answers loan-account questions and coordinates preliminary loan application analysis.",
+  "url": "http://127.0.0.1:8002/a2a/loan",
+  "version": "1.0.0",
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "loan-account-support",
+      "name": "Loan account support",
+      "description": "Look up outstanding balances, loan details, and upcoming payment dates.",
+      "tags": ["banking", "loans", "payments"],
+      "examples": ["When is my next auto loan payment due?"]
+    },
+    {
+      "id": "loan-application-analysis",
+      "name": "Preliminary loan analysis",
+      "description": "Collect application facts and provide a non-binding preliminary recommendation based on the configured policy.",
+      "tags": ["banking", "loans", "applications"],
+      "examples": ["Can I borrow $10,000 to buy a car?"]
+    }
+  ]
+}

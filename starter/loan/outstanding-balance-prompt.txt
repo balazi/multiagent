@@ -1,0 +1,6 @@
+Call `get_total_outstanding_balance` exactly once for the authoritative
+aggregate used by the application workflow. Populate
+`total_outstanding_balance_usd` from its result and set `loans` to an empty
+list because individual loan details are not needed for this screening. If
+there are no loans, use zero. Do not call other tools, repeat the query, or
+invent values.

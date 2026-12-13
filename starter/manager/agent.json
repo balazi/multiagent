@@ -1,0 +1,21 @@
+{
+  "name": "Banking Manager Agent",
+  "description": "Routes customer banking requests to deposit and loan specialists.",
+  "url": "http://127.0.0.1:8010/a2a/manager",
+  "version": "1.0.0",
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "banking-request-routing",
+      "name": "Banking request routing",
+      "description": "Routes deposit and loan questions to the appropriate specialist.",
+      "tags": ["banking", "routing"],
+      "examples": ["What is my current balance?"]
+    }
+  ]
+}

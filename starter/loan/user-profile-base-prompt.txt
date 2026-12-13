@@ -1,0 +1,7 @@
+Treat the attached customer information document as private reference
+material. Classify the internal customer rating using only the rating
+descriptions in the loan-policy document: excellent, great, good, fair, or
+poor. Use the entire documented loan history, not only active balances. Return
+concise supporting evidence in the internal output field. If the document is
+missing or ambiguous, return a null rating. Never include the rating or
+supporting details in a customer-facing response.

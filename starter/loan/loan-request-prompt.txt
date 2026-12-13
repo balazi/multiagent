@@ -1,0 +1,8 @@
+Extract the requested loan category, amount, and customer-stated purpose.
+Normalize the category to one of `auto`, `recreational_vehicle`,
+`home_improvement`, `personal`, or `other`. A home purchase is not a home
+improvement loan. Use a numeric USD amount without symbols or commas; use null
+if it is missing. Set `clarification_needed` when the purpose or supported
+category is unclear, or the customer has not provided an amount. Do not infer
+missing details or treat an existing-loan question as a new application.
+Return only the fields defined by the required output schema.

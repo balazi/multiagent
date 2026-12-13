@@ -1,0 +1,83 @@
+sources:
+  loan:
+    kind: mysql
+    host: ${MYSQL_HOST}
+    port: ${MYSQL_PORT:3306}
+    database: bank
+    user: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+
+tools:
+  get_customer_loans:
+    kind: mysql-sql
+    source: loan
+    description: List loan details for the configured customer.
+    parameters:
+      - name: customer_id
+        type: integer
+        description: Customer identifier; supplied by the banking application.
+    statement: |
+      SELECT loan_type, origination_date, amount, outstanding_balance,
+             terms, monthly_payment, next_payment_date
+      FROM loans
+      WHERE customer_id = ?
+      ORDER BY loan_type
+
+  get_total_outstanding_balance:
+    kind: mysql-sql
+    source: loan
+    description: Get the total outstanding balance for the configured customer.
+    parameters:
+      - name: customer_id
+        type: integer
+        description: Customer identifier; supplied by the banking application.
+    statement: |
+      SELECT COALESCE(SUM(outstanding_balance), 0) AS total_outstanding_balance
+      FROM loans
+      WHERE customer_id = ?
+
+  save_loan_application:
+    kind: mysql-sql
+    source: loan
+    description: Save a preliminary loan application and its internal screening result.
+    parameters:
+      - name: customer_id
+        type: integer
+        description: Customer identifier; supplied by the banking application.
+      - name: loan_type
+        type: string
+        description: Normalized loan category.
+      - name: requested_amount_usd
+        type: float
+        description: Requested amount in USD, if supplied.
+      - name: purpose
+        type: string
+        description: Customer-stated application purpose.
+      - name: existing_outstanding_balance_usd
+        type: float
+        description: Current outstanding loan total.
+      - name: minimum_required_equity_usd
+        type: float
+        description: Internal minimum deposit amount for this request, if calculated.
+      - name: meets_minimum_equity
+        type: boolean
+        description: Whether the deposit check met the internal minimum, if completed.
+      - name: customer_rating
+        type: string
+        description: Internal customer rating from the profile document, if available.
+      - name: decision
+        type: string
+        description: "Internal preliminary status: approved, rejected, or referred."
+      - name: decision_reason_code
+        type: string
+        description: Internal non-customer-facing reason code.
+    statement: |
+      INSERT INTO loan_applications (
+        customer_id, loan_type, requested_amount_usd, purpose,
+        existing_outstanding_balance_usd, minimum_required_equity_usd,
+        meets_minimum_equity, customer_rating, decision, decision_reason_code
+      ) VALUES (
+        ?, ?, ?, ?,
+        ?, ?,
+        ?, ?, ?, ?
+      )

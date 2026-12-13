@@ -1,0 +1,24 @@
+test_all_agent_cards_are_served_at_their_advertised_urls (test_policy.AgentCardRouteTests.test_all_agent_cards_are_served_at_their_advertised_urls) ... ok
+test_account_listing_does_not_include_balances (test_policy.DepositGuardrailTests.test_account_listing_does_not_include_balances) ... ok
+test_aggregate_deposit_balance_requests_are_refused_before_model (test_policy.DepositGuardrailTests.test_aggregate_deposit_balance_requests_are_refused_before_model) ... ok
+test_deposit_tools_cannot_modify_accounts (test_policy.DepositGuardrailTests.test_deposit_tools_cannot_modify_accounts) ... ok
+test_minimum_balance_tool_returns_a_comparison_not_a_total (test_policy.DepositGuardrailTests.test_minimum_balance_tool_returns_a_comparison_not_a_total) ... ok
+test_mysql_tools_use_one_positional_placeholder_per_parameter (test_policy.DepositGuardrailTests.test_mysql_tools_use_one_positional_placeholder_per_parameter) ... ok
+test_approval_is_nonbinding_and_mentions_loan_officer_contact (test_policy.LoanPolicyTests.test_approval_is_nonbinding_and_mentions_loan_officer_contact) ... ok
+test_failed_equity_check_rejects_even_when_rating_passes (test_policy.LoanPolicyTests.test_failed_equity_check_rejects_even_when_rating_passes) ... ok
+test_incomplete_equity_check_defaults_result_to_none (test_policy.LoanPolicyTests.test_incomplete_equity_check_defaults_result_to_none) ... ok
+test_minimum_equity_uses_existing_and_requested_debt (test_policy.LoanPolicyTests.test_minimum_equity_uses_existing_and_requested_debt) ... ok
+test_missing_or_unrecognized_criteria_are_referred_not_guessed (test_policy.LoanPolicyTests.test_missing_or_unrecognized_criteria_are_referred_not_guessed) ... ok
+test_policy_bands_match_source_policy_at_amount_boundaries (test_policy.LoanPolicyTests.test_policy_bands_match_source_policy_at_amount_boundaries) ... ok
+test_rejection_does_not_disclose_rating_or_policy_threshold (test_policy.LoanPolicyTests.test_rejection_does_not_disclose_rating_or_policy_threshold) ... ok
+test_synthetic_customer_profiles_are_used (test_policy.LoanPolicyTests.test_synthetic_customer_profiles_are_used) ... ok
+test_incomplete_equity_check_does_not_save_application (test_policy.LoanSaveGuardTests.test_incomplete_equity_check_does_not_save_application) ... ok
+test_outstanding_balance_is_retrieved_once_and_stored (test_policy.LoanSaveGuardTests.test_outstanding_balance_is_retrieved_once_and_stored) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.157s
+
+OK
+
+Scope: Offline tests and mocked A2A-card route checks; excludes live Vertex AI, MySQL, inter-agent A2A calls, and browser UI.
+Result: 16 passed, 0 failed, 0 errors.

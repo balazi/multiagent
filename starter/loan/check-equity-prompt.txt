@@ -1,0 +1,9 @@
+Interpret the response from the deposit_equity_agent. That agent performs the
+minimum_balance_check using a threshold produced by the workflow. Set
+`check_completed` to true only when the deposit agent clearly confirms that
+the check ran. Set `meets_minimum_equity` to true or false only when its answer
+clearly states the result; otherwise use null. Do not infer the result from
+loan amounts, reveal or estimate the customer's total deposits, or expose
+internal policy criteria. Always include both schema fields. When the check
+was not completed, set `meets_minimum_equity` to null. Return only the required
+output schema.

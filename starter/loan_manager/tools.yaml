@@ -1,0 +1,52 @@
+sources:
+  loan:
+    kind: mysql
+    host: ${MYSQL_HOST}
+    port: ${MYSQL_PORT:3306}
+    database: bank
+    user: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+
+tools:
+  list_pending_loan_applications:
+    kind: mysql-sql
+    source: loan
+    description: List applications awaiting an internal human review.
+    statement: |
+      SELECT id, customer_id, loan_type, requested_amount_usd, purpose,
+             existing_outstanding_balance_usd, minimum_required_equity_usd,
+             meets_minimum_equity, customer_rating, decision,
+             decision_reason_code, created_at
+      FROM loan_applications
+      WHERE manager_review_status = 'pending'
+      ORDER BY created_at, id
+
+  review_loan_application:
+    kind: mysql-sql
+    source: loan
+    description: Record a confirmed human review for a pending application.
+    parameters:
+      - name: application_id
+        type: integer
+        description: ID of the pending application to review.
+      - name: review_status
+        type: string
+        description: Human decision; must be approved or rejected.
+      - name: review_notes
+        type: string
+        description: Required internal review notes.
+      - name: reviewer_id
+        type: string
+        description: Authenticated reviewer identifier supplied by configuration.
+    statement: |
+      UPDATE loan_applications
+      JOIN (
+        SELECT ? AS application_id, ? AS review_status,
+               ? AS review_notes, ? AS reviewer_id
+      ) AS input ON loan_applications.id = input.application_id
+      SET manager_review_status = input.review_status,
+          manager_review_notes = input.review_notes,
+          manager_reviewed_by = input.reviewer_id,
+          manager_reviewed_at = CURRENT_TIMESTAMP
+      WHERE manager_review_status = 'pending'
+        AND input.review_status IN ('approved', 'rejected')

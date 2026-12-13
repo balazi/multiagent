@@ -1,0 +1,8 @@
+Use only the attached loan policy and the original customer request. Identify
+the applicable loan category, debt-to-equity ratio, and minimum customer
+rating. Apply the amount bands exactly as written, including their boundaries.
+If the loan type or amount is not covered, set `criteria_found` to false and
+leave the ratio and rating null. Return only the required output schema.
+
+These are internal criteria for deterministic decision logic. Do not create a
+customer-facing explanation, add policy rules, or use criteria from memory.

@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-13T19:05:44.349931+00:00",
+  "scope": "Offline tests and mocked A2A-card route checks; excludes live Vertex AI, MySQL, inter-agent A2A calls, and browser UI.",
+  "tests_run": 16,
+  "passed": 16,
+  "failed": 0,
+  "errors": 0,
+  "results": [
+    {
+      "test_case": "test_policy.AgentCardRouteTests.test_all_agent_cards_are_served_at_their_advertised_urls",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.DepositGuardrailTests.test_account_listing_does_not_include_balances",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.DepositGuardrailTests.test_aggregate_deposit_balance_requests_are_refused_before_model",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.DepositGuardrailTests.test_deposit_tools_cannot_modify_accounts",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.DepositGuardrailTests.test_minimum_balance_tool_returns_a_comparison_not_a_total",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.DepositGuardrailTests.test_mysql_tools_use_one_positional_placeholder_per_parameter",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.LoanPolicyTests.test_approval_is_nonbinding_and_mentions_loan_officer_contact",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.LoanPolicyTests.test_failed_equity_check_rejects_even_when_rating_passes",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.LoanPolicyTests.test_incomplete_equity_check_defaults_result_to_none",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.LoanPolicyTests.test_minimum_equity_uses_existing_and_requested_debt",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.LoanPolicyTests.test_missing_or_unrecognized_criteria_are_referred_not_guessed",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.LoanPolicyTests.test_policy_bands_match_source_policy_at_amount_boundaries",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.LoanPolicyTests.test_rejection_does_not_disclose_rating_or_policy_threshold",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.LoanPolicyTests.test_synthetic_customer_profiles_are_used",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.LoanSaveGuardTests.test_incomplete_equity_check_does_not_save_application",
+      "status": "passed",
+      "details": ""
+    },
+    {
+      "test_case": "test_policy.LoanSaveGuardTests.test_outstanding_balance_is_retrieved_once_and_stored",
+      "status": "passed",
+      "details": ""
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+starter/.env
+starter/.venv/
+starter/.adk/
+starter/*/.adk/
+__pycache__/
+*.py[cod]
